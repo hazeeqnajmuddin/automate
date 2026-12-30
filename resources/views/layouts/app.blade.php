@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Automate Car Service')</title>
 
-    <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon.png') }}" type="image/png">
 
-    {{-- Using Tailwind CDN --}}
-    <script src="https://cdn.tailwindcss.com"></script>
+    {{-- Pre-compiled Vite Tailwind CSS --}}
+    @vite(['resources/css/app.css'])
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 

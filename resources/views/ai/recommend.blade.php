@@ -98,9 +98,9 @@
                 <h3 class="text-xs font-black text-gray-900 uppercase tracking-[0.2em] mb-2 italic">Priority Service Roadmap</h3>
 
                 @forelse($activeRecommendations as $item)
-                    <div class="group relative bg-white p-6 sm:p-8 rounded-3xl md:rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50 transition-all duration-500 hover:shadow-indigo-500/10 hover:-translate-y-1 border-l-8 border-l-{{ $item['color'] }}-500">
+                    <div class="group relative bg-white p-6 sm:p-8 rounded-3xl md:rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50 transition-all duration-500 hover:shadow-indigo-500/10 hover:-translate-y-1 border-l-8 border-l-indigo-500">
                         <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-                            <div class="shrink-0 h-16 w-16 bg-{{ $item['color'] }}-50 text-{{ $item['color'] }}-500 rounded-2xl flex items-center justify-center font-black italic text-2xl">
+                            <div class="shrink-0 h-16 w-16 bg-indigo-50 text-indigo-500 rounded-2xl flex items-center justify-center font-black italic text-2xl">
                                 {{ str_pad($count++, 2, '0', STR_PAD_LEFT) }}
                             </div>
                             

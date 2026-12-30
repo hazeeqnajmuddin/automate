@@ -57,9 +57,12 @@ class LoginController extends Controller
      */
     public function demoLogin(Request $request)
     {
-        app(DemoShowcaseSeeder::class)->run();
+        $demoUser = User::where('username', 'demo')->withCount('cars')->first();
 
-        $demoUser = User::where('username', 'demo')->firstOrFail();
+        if (!$demoUser || $demoUser->cars_count < 3) {
+            app(DemoShowcaseSeeder::class)->run();
+            $demoUser = User::where('username', 'demo')->firstOrFail();
+        }
 
         Auth::login($demoUser);
         $request->session()->regenerate();

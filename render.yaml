@@ -3,7 +3,7 @@ services:
     name: automate-fyp
     runtime: docker
     plan: free
-    healthCheckPath: /how-ai-works
+    healthCheckPath: /up
     envVars:
       - key: APP_NAME
         value: AutoMate

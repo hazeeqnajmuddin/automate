@@ -157,13 +157,13 @@
                 <div class="bg-white p-4 sm:p-6 rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50">
                     <p class="text-xs font-black uppercase tracking-widest text-gray-800 mb-4 italic">01. Scheduler Tree Split Logic</p>
                     <a href="{{ asset('images/ai/decision_tree_logic.png') }}" target="_blank" class="block overflow-hidden rounded-2xl border border-gray-100 hover:opacity-95 transition-opacity">
-                        <img src="{{ asset('images/ai/decision_tree_logic.png') }}" alt="Scheduler Decision Tree Logic" class="w-full h-auto">
+                        <img src="{{ asset('images/ai/decision_tree_logic.png') }}" alt="Scheduler Decision Tree Logic" loading="lazy" decoding="async" class="w-full h-auto">
                     </a>
                 </div>
                 <div class="bg-white p-4 sm:p-6 rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50">
                     <p class="text-xs font-black uppercase tracking-widest text-gray-800 mb-4 italic">02. Doctor Diagnostic Tree Split Logic</p>
                     <a href="{{ asset('images/ai/doctor_logic.png') }}" target="_blank" class="block overflow-hidden rounded-2xl border border-gray-100 hover:opacity-95 transition-opacity">
-                        <img src="{{ asset('images/ai/doctor_logic.png') }}" alt="Doctor Decision Tree Logic" class="w-full h-auto">
+                        <img src="{{ asset('images/ai/doctor_logic.png') }}" alt="Doctor Decision Tree Logic" loading="lazy" decoding="async" class="w-full h-auto">
                     </a>
                 </div>
             </div>

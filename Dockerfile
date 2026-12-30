@@ -7,13 +7,14 @@ COPY resources ./resources
 COPY public ./public
 RUN npm ci && npm run build
 
-# Stage 2: PHP 8.2 + Python 3 FastAPI runtime
-FROM php:8.2-cli-bookworm
+# Stage 2: Nginx + PHP 8.2-FPM (OPcache + JIT) + Python 3 FastAPI runtime
+FROM php:8.2-fpm-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     git \
+    nginx \
     unzip \
     libpng-dev \
     libjpeg62-turbo-dev \
@@ -26,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-venv \
     python3-pip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip opcache \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -48,7 +49,16 @@ COPY . .
 COPY --from=frontend /app/public/build ./public/build
 RUN composer dump-autoload --optimize --no-dev
 
-# Ensure writable directories for non-root containers (Render & Hugging Face Spaces)
+# 4. Configure PHP OPcache, PHP-FPM, and Nginx template
+COPY docker/opcache.ini /usr/local/etc/php/conf.d/opcache-prod.ini
+COPY docker/php-fpm.conf /usr/local/etc/php-fpm.d/zzz-automate.conf
+COPY docker/nginx.conf.template /etc/nginx/nginx.conf.template
+RUN sed -i 's/\r$//' /usr/local/etc/php/conf.d/opcache-prod.ini \
+    /usr/local/etc/php-fpm.d/zzz-automate.conf \
+    /etc/nginx/nginx.conf.template \
+    && chmod -R a+rX /var/www/html/public
+
+# Ensure writable directories for both PHP-FPM (www-data) and non-root containers
 RUN mkdir -p storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/views \
