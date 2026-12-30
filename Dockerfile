@@ -1,6 +1,15 @@
+# Stage 1: Build Vite 7 frontend assets with Node 22
+FROM node:22-bookworm-slim AS frontend
+
+WORKDIR /app
+COPY package.json package-lock.json vite.config.js ./
+COPY resources ./resources
+COPY public ./public
+RUN npm ci && npm run build
+
+# Stage 2: PHP 8.2 + Python 3 FastAPI runtime
 FROM php:8.2-cli-bookworm
 
-# Install system packages, PHP extensions, Node.js, and Python 3 for FastAPI ML service
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
@@ -16,8 +25,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-venv \
     python3-pip \
-    nodejs \
-    npm \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip \
     && rm -rf /var/lib/apt/lists/*
@@ -36,14 +43,9 @@ RUN python3 -m venv /opt/ai-venv \
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
-# 3. Install Node dependencies & build Vite assets (cached layer)
-COPY package.json package-lock.json vite.config.js ./
-COPY resources ./resources
-COPY public ./public
-RUN npm ci && npm run build && rm -rf node_modules
-
-# 4. Copy application source
+# 3. Copy application source & compiled Vite assets
 COPY . .
+COPY --from=frontend /app/public/build ./public/build
 RUN composer dump-autoload --optimize --no-dev
 
 # Ensure writable directories for non-root containers (Render & Hugging Face Spaces)
