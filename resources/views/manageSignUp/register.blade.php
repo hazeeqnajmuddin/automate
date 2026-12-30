@@ -3,17 +3,17 @@
 @section('title', 'Sign Up')
 
 @section('content')
-<div class="flex justify-center items-center min-h-[90vh] bg-gray-50 p-6">
-    <div class="bg-white p-12 rounded-3xl shadow-2xl w-full max-w-xl flex flex-col items-center border border-gray-100">
+<div class="flex justify-center items-center min-h-[90vh] bg-gray-50 p-4 sm:p-6">
+    <div class="bg-white p-6 sm:p-12 rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-xl flex flex-col items-center border border-gray-100">
 
         <!-- Logo & Brand -->
-        <div class="flex flex-col items-center mb-10 group">
-            <img src="{{ asset('images/logo.png') }}" alt="Automate Logo" class="w-24 h-auto transform transition-transform group-hover:scale-110 duration-500">
-            <h1 class="mt-4 text-4xl font-black text-gray-900 tracking-tighter uppercase italic">CIMS</h1>
+        <div class="flex flex-col items-center mb-8 sm:mb-10 group">
+            <img src="{{ asset('images/logo.png') }}" alt="Automate Logo" class="w-20 sm:w-24 h-auto transform transition-transform group-hover:scale-110 duration-500">
+            <h1 class="mt-4 text-3xl sm:text-4xl font-black text-gray-900 tracking-tighter uppercase italic">AutoMate</h1>
             <div class="h-1 w-12 bg-indigo-600 mt-1 rounded-full"></div>
         </div>
 
-        <h2 class="text-2xl font-bold text-gray-800 mb-8 uppercase tracking-widest">Create Account</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-6 sm:mb-8 uppercase tracking-widest text-center">Create Account</h2>
 
         <!-- Form -->
         <form action="{{ route('register') }}" method="POST" class="w-full space-y-6">

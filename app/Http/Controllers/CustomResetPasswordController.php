@@ -34,6 +34,11 @@ class CustomResetPasswordController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        if (strtolower($request->input('email')) === 'demo@automate.com') {
+            return back()->withInput($request->only('email'))
+                         ->withErrors(['email' => 'Password reset is restricted for the public Live Demo account.']);
+        }
+
         // 2. Attempt to reset the user's password using the Password facade
         $status = Password::broker()->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),

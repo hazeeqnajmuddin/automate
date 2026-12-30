@@ -7,16 +7,16 @@
     <div class="max-w-7xl mx-auto">
         
         <!-- Top Header with Back Button -->
-        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 md:mb-12 gap-6">
             <div>
                 <div class="inline-flex items-center space-x-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
                     <span class="flex h-2 w-2 rounded-full bg-indigo-600 animate-pulse"></span>
                     <span>Fleet Expansion</span>
                 </div>
-                <h1 class="text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
+                <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
                     Register <span class="text-indigo-600">Vehicle</span>
                 </h1>
-                <p class="text-xl text-gray-500 mt-2 font-medium italic">Add a new asset to your digital garage for AI diagnostics.</p>
+                <p class="text-base sm:text-xl text-gray-500 mt-2 font-medium italic">Add a new asset to your digital garage for AI diagnostics.</p>
             </div>
             
             <a href="{{ route('cars.index') }}" class="group inline-flex items-center px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-200 transition-all">
@@ -27,11 +27,11 @@
             </a>
         </header>
 
-        <div class="flex flex-col lg:flex-row gap-12 items-stretch min-h-[70vh]">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch min-h-[70vh]">
             
             <!-- Left Side: Visual Identity Card -->
-            <div class="w-full lg:w-1/3 flex sticky top-24">
-                <div class="bg-slate-900 p-12 rounded-[3rem] shadow-2xl flex flex-col items-center justify-center w-full border-4 border-indigo-500/30 group overflow-hidden relative">
+            <div class="w-full lg:w-1/3 flex lg:sticky lg:top-24">
+                <div class="bg-slate-900 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-2xl flex flex-col items-center justify-center w-full border-4 border-indigo-500/30 group overflow-hidden relative">
                     
                     <!-- Decorative Background -->
                     <div class="absolute -right-10 -top-10 h-40 w-40 bg-indigo-500/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
@@ -62,17 +62,17 @@
 
             <!-- Right Side: Creation Form -->
             <div class="w-full lg:w-2/3 flex flex-col">
-                <div class="bg-white p-10 md:p-16 rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50 flex-1">
-                    <form action="{{ route('cars.store') }}" method="POST" enctype="multipart/form-data" class="space-y-12">
+                <div class="bg-white p-6 sm:p-10 md:p-16 rounded-3xl md:rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50 flex-1">
+                    <form action="{{ route('cars.store') }}" method="POST" enctype="multipart/form-data" class="space-y-10 sm:space-y-12">
                         @csrf
 
                         <div>
-                            <h3 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-10 italic border-b border-gray-100 pb-4">Vehicle Specifications</h3>
+                            <h3 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-8 sm:mb-10 italic border-b border-gray-100 pb-4">Vehicle Specifications</h3>
                             
                             <!-- Image Upload Section -->
-                            <div class="mb-10 space-y-4 bg-slate-50 p-8 rounded-3xl border-2 border-dashed border-slate-200 transition-colors hover:border-indigo-300">
+                            <div class="mb-8 sm:mb-10 space-y-4 bg-slate-50 p-5 sm:p-8 rounded-3xl border-2 border-dashed border-slate-200 transition-colors hover:border-indigo-300">
                                 <label for="car_image" class="block text-[10px] font-black uppercase tracking-widest text-gray-400">Vehicle Profile Photo</label>
-                                <div class="flex items-center space-x-6">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:space-x-6">
                                     <div class="shrink-0 p-4 bg-white rounded-2xl shadow-sm text-indigo-600">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -225,25 +225,25 @@
                         </div>
 
                         <!-- Dashboard Status Indicators -->
-                        <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-gray-100">
+                        <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl md:rounded-[2.5rem] border border-gray-100">
                             <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest mb-6 italic">Health Indicators</h3>
                             <div class="flex items-center space-x-4">
                                 <input type="hidden" name="battery_light_on" value="0">
                                 <label class="relative inline-flex items-center cursor-pointer group">
                                     <input type="checkbox" id="battery_light_on" name="battery_light_on" value="1" {{ old('battery_light_on') ? 'checked' : '' }} class="sr-only peer">
-                                    <div class="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
-                                    <span class="ml-4 text-sm font-black text-gray-900 uppercase tracking-widest">Battery Warning Light Active?</span>
+                                    <div class="shrink-0 w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                                    <span class="ml-4 text-xs sm:text-sm font-black text-gray-900 uppercase tracking-widest">Battery Warning Light Active?</span>
                                 </label>
                             </div>
                             @error('battery_light_on') <p class="text-red-500 text-[10px] font-bold uppercase tracking-tight mt-1">{{ $message }}</p> @enderror
                         </div>
 
                         <!-- Action Footer -->
-                        <div class="flex justify-end items-center space-x-4 pt-10 border-t border-gray-50">
-                            <a href="{{ route('cars.index') }}" class="px-8 py-4 border-2 border-gray-100 text-gray-400 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-50 hover:text-gray-800 transition-all">
+                        <div class="flex flex-col-reverse sm:flex-row justify-end items-stretch sm:items-center gap-3 sm:space-x-4 pt-8 sm:pt-10 border-t border-gray-50">
+                            <a href="{{ route('cars.index') }}" class="text-center px-8 py-4 border-2 border-gray-100 text-gray-400 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-50 hover:text-gray-800 transition-all">
                                 Cancel
                             </a>
-                            <button type="submit" class="px-12 py-4 bg-indigo-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/30 active:scale-95">
+                            <button type="submit" class="px-8 sm:px-12 py-4 bg-indigo-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/30 active:scale-95">
                                 Add Vehicle to Fleet
                             </button>
                         </div>

@@ -8,19 +8,19 @@
     <div class="max-w-7xl mx-auto">
 
         <!-- Top Header with Back Button -->
-        <header class="flex justify-between items-center mb-12">
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 md:mb-12">
             <div>
                 <div class="inline-flex items-center space-x-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
                     <span class="flex h-2 w-2 rounded-full bg-indigo-600 animate-pulse"></span>
                     <span>Technical Specification Audit</span>
                 </div>
-                <h1 class="text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
+                <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
                     Vehicle <span class="text-indigo-600">Details</span>
                 </h1>
-                <p class="text-xl text-gray-500 mt-2 font-medium italic">Asset ID: #VEH-{{ str_pad($car->car_id, 5, '0', STR_PAD_LEFT) }}</p>
+                <p class="text-base sm:text-xl text-gray-500 mt-2 font-medium italic">Asset ID: #VEH-{{ str_pad($car->car_id, 5, '0', STR_PAD_LEFT) }}</p>
             </div>
             
-            <a href="{{ route('admin.users.cars', $user) }}" class="group inline-flex items-center px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-200 transition-all">
+            <a href="{{ route('admin.users.cars', $user) }}" class="shrink-0 group inline-flex items-center px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-200 transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
@@ -28,17 +28,17 @@
             </a>
         </header>
 
-        <div class="flex flex-col lg:flex-row gap-12 items-stretch min-h-[70vh]">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch min-h-[70vh]">
             
             <!-- Left Side: Vehicle & Owner Identity Card -->
-            <div class="w-full lg:w-1/3 flex sticky top-24">
-                <div class="bg-slate-900 p-12 rounded-[3rem] shadow-2xl flex flex-col items-center justify-between w-full border-4 border-indigo-500/30 group">
+            <div class="w-full lg:w-1/3 flex lg:sticky lg:top-24">
+                <div class="bg-slate-900 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-2xl flex flex-col items-center justify-between w-full border-4 border-indigo-500/30 group">
                     
                     <!-- Vehicle Icon/Visual Area - UPDATED to display image -->
                     <div class="w-full flex flex-col items-center">
                         <div class="h-48 w-full rounded-3xl bg-indigo-600 flex items-center justify-center border-4 border-white shadow-2xl rotate-3 mb-8 overflow-hidden group-hover:rotate-0 transition-transform duration-500">
-                            @if($car->car_image_path)
-                                <img src="{{ asset('storage/' . $car->car_image_path) }}" alt="Vehicle Image" class="w-full h-full object-cover">
+                            @if($car->image_url)
+                                <img src="{{ $car->image_url }}" alt="Vehicle Image" class="w-full h-full object-cover">
                             @else
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -73,12 +73,12 @@
             </div>
 
             <!-- Right Side: Technical Specs & Analytics -->
-            <div class="w-full lg:w-2/3 flex flex-col space-y-8">
+            <div class="w-full lg:w-2/3 flex flex-col space-y-6 sm:space-y-8">
                 
                 <!-- 1. Technical Specification Block -->
-                <div class="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50">
-                    <h3 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-8 italic border-b border-gray-100 pb-4">Core Specifications</h3>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-white p-6 sm:p-10 rounded-3xl md:rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50">
+                    <h3 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-6 sm:mb-8 italic border-b border-gray-100 pb-4">Core Specifications</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
                         <div class="space-y-1">
                             <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 block">Brand</span>
                             <p class="text-lg font-bold text-gray-900">{{ $car->brand }}</p>
@@ -97,7 +97,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mt-8 sm:mt-12">
                          <div class="space-y-1">
                             <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 block">Fuel System</span>
                             <p class="text-lg font-bold text-gray-900">{{ $car->fuel_type }}</p>
@@ -114,7 +114,7 @@
                 </div>
 
                 <!-- 3. Diagnostic Sensor Lights -->
-                <div class="bg-slate-50 p-10 rounded-[2.5rem] border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl md:rounded-[2.5rem] border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-center md:text-left">
                     <div>
                         <h3 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-1 italic">Diagnostic Sensors</h3>
                         <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Real-time instrument cluster telemetry</p>

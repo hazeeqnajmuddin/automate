@@ -29,12 +29,12 @@
         <div id="sidebar-overlay" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
 
         <!-- Sidebar -->
-        <div id="sidebar" class="fixed top-0 right-0 h-full w-80 bg-slate-900 text-white transform translate-x-full transition-transform duration-500 ease-in-out z-50 shadow-2xl border-l border-white/10">
+        <div id="sidebar" class="fixed top-0 right-0 h-full w-72 sm:w-80 max-w-[85vw] bg-slate-900 text-white transform translate-x-full transition-transform duration-500 ease-in-out z-50 shadow-2xl border-l border-white/10">
             
             <div class="flex flex-col h-full">
                 <!-- Sidebar Header -->
-                <div class="p-8 border-b border-white/5">
-                    <div class="flex justify-between items-center mb-10">
+                <div class="p-6 sm:p-8 border-b border-white/5">
+                    <div class="flex justify-between items-center mb-6 sm:mb-10">
                         <div class="flex items-center space-x-3">
                             <img src="{{ asset('images/logo.png') }}" alt="Logo" class="h-8 w-auto">
                             <span class="text-xl font-black tracking-tighter uppercase italic text-white">Menu</span>
@@ -90,11 +90,15 @@
                             <span class="text-gray-500 group-hover:text-indigo-400 transition-colors">04.</span>
                             <span>AI Health</span>
                         </a>
+                        <a href="{{ route('ai.architecture') }}" class="flex items-center space-x-4 px-4 py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:bg-white/10 transition-all border border-transparent hover:border-white/10 group">
+                            <span class="text-gray-500 group-hover:text-indigo-400 transition-colors">05.</span>
+                            <span>How AI Works</span>
+                        </a>
                     @endif
                 </nav>
 
                 <!-- Footer / Logout -->
-                <div class="p-8 border-t border-white/5 bg-black/20">
+                <div class="p-6 sm:p-8 border-t border-white/5 bg-black/20">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="w-full flex items-center justify-center space-x-3 px-6 py-4 bg-red-600/10 text-red-500 rounded-xl font-black text-xs uppercase tracking-[0.2em] hover:bg-red-600 hover:text-white transition-all shadow-lg hover:shadow-red-600/20 active:scale-95">

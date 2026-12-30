@@ -19,5 +19,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call(AdminUserSeeder::class);
         $this->call(CarOwnerSeeder::class);
+        $this->call(DemoShowcaseSeeder::class);
     }
 }

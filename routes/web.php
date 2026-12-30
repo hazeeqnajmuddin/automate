@@ -21,11 +21,14 @@ use App\Http\Controllers\CustomResetPasswordController;
 |
 */
 
-// --- Public Welcome Route ---
-// Anyone can see this page.
+// --- Public Welcome & AI Showcase Routes ---
 Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
+
+Route::get('/how-ai-works', function () {
+    return view('ai.architecture');
+})->name('ai.architecture');
 
 
 // --- GUEST ROUTES ---
@@ -34,6 +37,7 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
+    Route::post('/demo-login', [LoginController::class, 'demoLogin'])->name('login.demo');
 
     Route::get('/register', [RegisterController::class, 'show'])->name('register');
     Route::post('/register', [RegisterController::class, 'store']);
@@ -62,10 +66,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
     // --- CAR MANAGEMENT ROUTES ---
-    // This creates routes like /cars, /cars/create, /cars/{car}/edit, etc.
     Route::resource('cars', CarController::class);
-    Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show');
-    Route::resource('cars', CarController::class)->except(['show']);
 
     Route::get('/cars/{car}/accident-history', [CarController::class, 'accidentHistory'])->name('cars.accident_history');
     Route::get('/cars/{car}/accident-management', [CarController::class, 'manageAccidents'])->name('cars.manage_accidents');
@@ -78,11 +79,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/cars/{car}/service/{service}', [CarController::class, 'destroyService'])->name('cars.service.destroy');
 
     // --- AI SERVICE RECOMMENDATION ROUTES ---
-    // ADD THESE TWO LINES:
     Route::get('/ai-recommender', [AiController::class, 'index'])->name('ai.index');
     Route::post('/ai-recommender/generate', [AiController::class, 'generateRecommendations'])->name('ai.recommend');
-
-Route::post('/ai-recommender/predict', [AiController::class, 'predict'])->name('ai.predict');
     // --- ADMIN-ONLY ROUTES ---
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');

@@ -67,7 +67,25 @@ class Car extends Model
     {
         return $this->hasMany(ServiceHistory::class, 'car_id', 'car_id');
     }
-    public function accidentHistories() {
-    return $this->hasMany(AccidentHistory::class, 'car_id', 'car_id');
-}
+    public function accidentHistories()
+    {
+        return $this->hasMany(AccidentHistory::class, 'car_id', 'car_id');
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        if (!$this->car_image_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->car_image_path, 'http://') || str_starts_with($this->car_image_path, 'https://')) {
+            return $this->car_image_path;
+        }
+
+        if (str_starts_with($this->car_image_path, 'images/')) {
+            return asset($this->car_image_path);
+        }
+
+        return asset('storage/' . $this->car_image_path);
+    }
 }

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: automate-fyp
+    runtime: docker
+    plan: free
+    healthCheckPath: /how-ai-works
+    envVars:
+      - key: APP_NAME
+        value: AutoMate
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: file
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: AI_SERVICE_URL
+        value: http://127.0.0.1:8001

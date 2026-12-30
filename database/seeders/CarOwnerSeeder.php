@@ -15,7 +15,7 @@ class CarOwnerSeeder extends Seeder
     public function run(): void
     {
         // Check if the car owner user already exists to avoid duplicates
-        if (!User::where('username', 'carowner')->exists()) {
+        if (!User::where('username', 'hazeeq')->exists()) {
             User::create([
                 'full_name' => 'hazeeq al fonso',
                 'username' => 'hazeeq',

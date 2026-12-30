@@ -7,19 +7,19 @@
     <div class="max-w-7xl mx-auto">
         
         <!-- Header Section -->
-        <header class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-6">
             <div class="flex-1">
                 <div class="inline-flex items-center space-x-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
                     <span class="flex h-2 w-2 rounded-full bg-indigo-600"></span>
                     <span>Database Management</span>
                 </div>
-                <h1 class="text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
+                <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
                     Registered <span class="text-indigo-600">User List</span>
                 </h1>
-                <p class="text-xl text-gray-500 mt-2 font-medium">Oversee all accounts registered within the Automate platform.</p>
+                <p class="text-base sm:text-xl text-gray-500 mt-2 font-medium">Oversee all accounts registered within the Automate platform.</p>
             </div>
             
-            <a href="{{ route('admin.users.create') }}" class="group inline-flex items-center px-8 py-4 bg-indigo-600 text-white rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/30 hover:-translate-y-1">
+            <a href="{{ route('admin.users.create') }}" class="w-full sm:w-auto justify-center group inline-flex items-center px-8 py-4 bg-indigo-600 text-white rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/30 hover:-translate-y-1">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 transform group-hover:rotate-90 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
                 </svg>
@@ -49,26 +49,26 @@
         @endif
 
         <!-- Users Table Card -->
-        <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
+        <div class="bg-white rounded-3xl md:rounded-[2.5rem] shadow-2xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-100">
                     <thead class="bg-slate-900">
                         <tr>
-                            <th class="px-8 py-6 text-left text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">ID</th>
-                            <th class="px-8 py-6 text-left text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Account Info</th>
-                            <th class="px-8 py-6 text-left text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Role Status</th>
-                            <th class="px-8 py-6 text-right text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Command</th>
+                            <th class="px-4 sm:px-8 py-4 sm:py-6 text-left text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">ID</th>
+                            <th class="px-4 sm:px-8 py-4 sm:py-6 text-left text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Account Info</th>
+                            <th class="px-4 sm:px-8 py-4 sm:py-6 text-left text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Role Status</th>
+                            <th class="px-4 sm:px-8 py-4 sm:py-6 text-right text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Command</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-50">
                         @forelse ($users as $user)
                             <tr class="hover:bg-indigo-50/30 cursor-pointer transition-colors group" data-href="{{ route('admin.users.show', $user) }}">
-                                <td class="px-8 py-6 whitespace-nowrap">
+                                <td class="px-4 sm:px-8 py-4 sm:py-6 whitespace-nowrap">
                                     <span class="text-sm font-black text-gray-400">#{{ str_pad($loop->iteration, 3, '0', STR_PAD_LEFT) }}</span>
                                 </td>
-                                <td class="px-8 py-6 whitespace-nowrap">
+                                <td class="px-4 sm:px-8 py-4 sm:py-6 whitespace-nowrap">
                                     <div class="flex items-center">
-                                        <div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center font-black text-indigo-600 text-xs italic border-2 border-white shadow-sm">
+                                        <div class="shrink-0 h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center font-black text-indigo-600 text-xs italic border-2 border-white shadow-sm">
                                             {{ substr($user->username, 0, 1) }}
                                         </div>
                                         <div class="ml-4">
@@ -77,7 +77,7 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-8 py-6 whitespace-nowrap">
+                                <td class="px-4 sm:px-8 py-4 sm:py-6 whitespace-nowrap">
                                     @if($user->user_role === 'admin')
                                         <span class="inline-flex items-center px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest bg-amber-100 text-amber-700 border border-amber-200">
                                             <span class="h-1.5 w-1.5 rounded-full bg-amber-500 mr-2"></span>
@@ -90,7 +90,7 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-8 py-6 whitespace-nowrap text-right text-sm font-medium">
+                                <td class="px-4 sm:px-8 py-4 sm:py-6 whitespace-nowrap text-right text-sm font-medium">
                                     <div class="flex justify-end items-center space-x-3">
                                         <a href="{{ route('admin.users.edit', $user) }}" class="action-button p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all" title="Edit User">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -127,7 +127,7 @@
         </div>
 
         <!-- Footer / Legend -->
-        <div class="mt-8 flex justify-between items-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+        <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">
             <p>Total Registered Accounts: {{ count($users) }}</p>
             <p>Click a row to view full profile details</p>
         </div>

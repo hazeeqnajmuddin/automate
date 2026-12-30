@@ -3,8 +3,8 @@
 @section('title', 'Forgot Password')
 
 @section('content')
-<div class="flex justify-center items-center min-h-[80vh]">
-    <div class="bg-gray-300 p-10 rounded-md shadow-md w-full max-w-md flex flex-col items-center">
+<div class="flex justify-center items-center min-h-[80vh] p-4 sm:p-6">
+    <div class="bg-gray-300 p-6 sm:p-10 rounded-md shadow-md w-full max-w-md flex flex-col items-center">
         
         <h2 class="text-2xl font-bold mb-6 text-center">Forgot Your Password?</h2>
         <p class="mb-6 text-sm text-gray-600 text-center">

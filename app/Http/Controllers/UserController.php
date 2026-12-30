@@ -44,6 +44,7 @@ class UserController extends Controller
             'full_name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'user_email' => ['required', 'string', 'email', 'max:255', 'unique:users,user_email'],
+            'phone_number' => ['nullable', 'string', 'max:20'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'user_role' => ['required', Rule::in(['car_owner', 'admin'])],
             'profile_pic' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:5120'],
@@ -82,8 +83,9 @@ class UserController extends Controller
             'full_name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->ignore($user->user_id, 'user_id')],
             'user_email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'user_email')->ignore($user->user_id, 'user_id')],
+            'phone_number' => ['nullable', 'string', 'max:20'],
             'user_role' => ['required', Rule::in(['car_owner', 'admin'])],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password' => ['nullable', 'string', 'min:8'],
             'profile_pic' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:5120'],
         ]);
 
@@ -97,11 +99,22 @@ class UserController extends Controller
                 $user->profile_pic_path = $request->file('profile_pic')->store('avatars', 'public');
             }
 
+        if ($user->username === 'demo' && ($validated['username'] !== 'demo' || $validated['user_role'] !== 'car_owner')) {
+            return back()->with('error', 'The public demo account username and role are protected.');
+        }
+
         // Update the user's data
         $user->full_name = $validated['full_name'];
         $user->username = $validated['username'];
         $user->user_email = $validated['user_email'];
+        $user->phone_number = $validated['phone_number'] ?? null;
         $user->user_role = $validated['user_role'];
+
+        if ($user->username === 'demo' && $request->filled('password')) {
+            return back()->withErrors([
+                'password' => 'Password changes are restricted for the public Live Demo account.',
+            ]);
+        }
 
         // Only update the password if a new one was provided
         if ($request->filled('password')) {
@@ -121,6 +134,10 @@ class UserController extends Controller
         // Add a check to prevent an admin from deleting their own account
         if ($user->user_id === auth()->id()) {
             return back()->with('error', 'You cannot delete your own account.');
+        }
+
+        if ($user->username === 'demo') {
+            return back()->with('error', 'The public demo account cannot be deleted.');
         }
 
         $user->delete();

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
+use Database\Seeders\DemoShowcaseSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
@@ -48,6 +50,21 @@ class LoginController extends Controller
         return back()->withErrors([
             'username' => 'The provided credentials do not match our records.',
         ])->onlyInput('username');
+    }
+
+    /**
+     * One-click Live Demo login for portfolio visitors.
+     */
+    public function demoLogin(Request $request)
+    {
+        app(DemoShowcaseSeeder::class)->run();
+
+        $demoUser = User::where('username', 'demo')->firstOrFail();
+
+        Auth::login($demoUser);
+        $request->session()->regenerate();
+
+        return redirect('/home')->with('success', 'Logged into Live Demo! Explore the pre-loaded garage or run an AI Health Check.');
     }
 
     /**

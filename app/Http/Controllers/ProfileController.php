@@ -26,6 +26,12 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
 
+        if ($user->username === 'demo' && ($request->filled('password') || $request->filled('password_confirmation'))) {
+            return back()->withErrors([
+                'password' => 'Password changes are restricted for the public Live Demo account.',
+            ]);
+        }
+
         // Validate the incoming form data
         $validated = $request->validate([
             'full_name' => ['nullable', 'string', 'max:255'],

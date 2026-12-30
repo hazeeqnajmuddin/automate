@@ -53,10 +53,8 @@ class AiController extends Controller
         ];
 
         try {
-            $response = Http::timeout(30)->post(
-            'https://automate-ai-api-production.up.railway.app/predict',
-            $payload
-                );
+            $aiBaseUrl = rtrim(config('services.ai.url', 'http://127.0.0.1:8001'), '/');
+            $response = Http::timeout(30)->post("{$aiBaseUrl}/predict", $payload);
             
             if ($response->successful()) {
                 $results = $response->json();

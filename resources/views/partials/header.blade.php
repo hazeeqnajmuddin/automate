@@ -1,18 +1,18 @@
 <!-- Header / Navigation Bar -->
 <header class="sticky top-0 z-30">
-    <nav class="bg-slate-800 flex justify-between items-center px-6 py-3 text-white shadow-xl">
+    <nav class="bg-slate-800 flex justify-between items-center px-4 sm:px-6 py-3 text-white shadow-xl">
 
         <!-- Logo Section -->
-        <div class="flex items-center space-x-3">
-            <a href="{{ Auth::check() && Auth::user()->user_role == 'admin' ? route('admin.dashboard') : url('/') }}" class="flex items-center space-x-3 group">
+        <div class="flex items-center space-x-2 sm:space-x-3">
+            <a href="{{ Auth::check() && Auth::user()->user_role == 'admin' ? route('admin.dashboard') : url('/') }}" class="flex items-center space-x-2 sm:space-x-3 group">
                 {{-- MODIFIED: Replaced the div with an img tag for the logo and added brand text --}}
-                <img src="{{ asset('images/logo.png') }}" alt="Automate Logo" class="h-12 w-auto transform transition-transform group-hover:scale-110 duration-300">
-                <span class="text-2xl font-black tracking-tighter uppercase italic group-hover:text-indigo-400 transition-colors duration-300">CIMS</span>
+                <img src="{{ asset('images/logo.png') }}" alt="Automate Logo" class="h-10 sm:h-12 w-auto transform transition-transform group-hover:scale-110 duration-300">
+                <span class="text-xl sm:text-2xl font-black tracking-tighter uppercase italic group-hover:text-indigo-400 transition-colors duration-300">AutoMate</span>
             </a>
         </div>
 
         <!-- Links Section -->
-        <div class="flex items-center space-x-6">
+        <div class="flex items-center space-x-3 sm:space-x-6">
             
             @auth
                 {{-- LOGGED-IN USER HEADER --}}
@@ -29,6 +29,7 @@
                             <a href="{{ route('profile.show') }}" class="font-bold text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">My Profile</a>
                             <a href="{{ route('cars.index') }}" class="font-bold text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">My Garage</a>
                             <a href="{{ route('ai.index') }}" class="font-bold text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">AI Health</a>
+                            <a href="{{ route('ai.architecture') }}" class="font-bold text-sm uppercase tracking-widest text-indigo-400 hover:text-white transition-colors">How AI Works</a>
                         </div>
                     @endif
                     
@@ -43,11 +44,14 @@
 
             @else
                 <!-- Guest User Links -->
-                <div class="flex items-center space-x-4">
-                    <a href="{{ route('login') }}" class="font-bold text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <a href="{{ route('ai.architecture') }}" class="hidden sm:inline-block font-bold text-xs sm:text-sm uppercase tracking-widest text-indigo-400 hover:text-white transition-colors">
+                        How AI Works
+                    </a>
+                    <a href="{{ route('login') }}" class="font-bold text-xs sm:text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">
                         Login
                     </a>
-                    <a href="{{ route('register') }}" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-black text-xs uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20">
+                    <a href="{{ route('register') }}" class="bg-indigo-600 text-white px-4 sm:px-6 py-2 rounded-lg font-black text-xs uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20">
                         Sign Up
                     </a>
                 </div>

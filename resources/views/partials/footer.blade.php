@@ -2,8 +2,8 @@
     <!-- Subtle Indigo Glow Effect -->
     <div class="absolute -bottom-24 -left-24 h-64 w-64 bg-indigo-600/10 rounded-full blur-3xl opacity-50"></div>
 
-    <div class="container mx-auto px-6 py-16 relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+    <div class="container mx-auto px-6 py-12 md:py-16 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 items-start">
             
             <!-- Column 1: Brand Identity -->
             <div class="space-y-6">
@@ -13,7 +13,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
                     </div>
-                    <span class="text-2xl font-black tracking-tighter uppercase italic">CIMS <span class="text-indigo-500">Service</span></span>
+                    <span class="text-2xl font-black tracking-tighter uppercase italic">AutoMate <span class="text-indigo-500">Service</span></span>
                 </div>
                 <p class="text-gray-400 text-xs font-medium leading-relaxed max-w-xs">
                     Advancing automotive care through intelligent diagnostic frameworks and verified maintenance ledgers.
@@ -37,17 +37,18 @@
                 <div class="space-y-4 pt-10">
                     <ul class="space-y-3">
                         <li><a href="{{ route('ai.index') }}" class="text-xs font-bold text-gray-500 hover:text-white transition-colors uppercase tracking-widest">AI Health Check</a></li>
+                        <li><a href="{{ route('ai.architecture') }}" class="text-xs font-bold text-indigo-400 hover:text-white transition-colors uppercase tracking-widest">How AI Works</a></li>
                         <li><a href="{{ route('profile.show') }}" class="text-xs font-bold text-gray-500 hover:text-white transition-colors uppercase tracking-widest">Settings</a></li>
                     </ul>
                 </div>
             </div>
 
             <!-- Column 3: Global Footer Info -->
-            <div class="flex flex-col md:items-end space-y-6">
+            <div class="flex flex-col items-center md:items-end space-y-6">
                 <div class="text-center md:text-right">
                     <p class="text-white font-black text-[10px] uppercase tracking-[0.3em] mb-2 opacity-50">Secure Ledger Access</p>
                     <div class="text-white/40 text-[10px] font-bold uppercase tracking-widest leading-loose">
-                        &copy; {{ date('Y') }} CIMS Car Service <br> 
+                        &copy; {{ date('Y') }} AutoMate Car Service <br> 
                         <span class="text-indigo-600/60">Malaysia Digital Diagnostic Unit</span>
                     </div>
                 </div>
@@ -65,9 +66,9 @@
         </div>
 
         <!-- Bottom Border & Copyright Label -->
-        <div class="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-[8px] font-black text-gray-600 uppercase tracking-[0.4em]">All Data Processing Compliant with System Protocol v1.0</p>
-            <p class="text-[8px] font-black text-gray-600 uppercase tracking-[0.4em]">Designed for Performance</p>
+        <div class="mt-12 md:mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+            <p class="text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] sm:tracking-[0.4em]">All Data Processing Compliant with System Protocol v1.0</p>
+            <p class="text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] sm:tracking-[0.4em]">Designed for Performance</p>
         </div>
     </div>
 </footer>

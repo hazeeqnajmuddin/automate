@@ -28,17 +28,17 @@
         </script>
     @endif
 
-    <div class="flex flex-col lg:flex-row gap-12 items-stretch min-h-[70vh]">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch min-h-[70vh]">
         
         <!-- Left Side: Profile Identity Card -->
-        <div class="w-full lg:w-1/3 flex sticky top-24">
-            <div class="bg-slate-900 p-12 rounded-[3rem] shadow-2xl flex flex-col items-center justify-center w-full border-4 border-indigo-500/30 group transition-all duration-500">
+        <div class="w-full lg:w-1/3 flex lg:sticky lg:top-24">
+            <div class="bg-slate-900 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-2xl flex flex-col items-center justify-center w-full border-4 border-indigo-500/30 group transition-all duration-500">
                 
                 <!-- Avatar Section -->
                 <div class="relative group">
                     <form id="avatar-form" action="{{ route('profile.avatar.update') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        <div class="relative w-48 h-48 rounded-full bg-slate-800 flex items-center justify-center border-4 border-indigo-500 overflow-hidden shadow-2xl">
+                        <div class="relative w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-slate-800 flex items-center justify-center border-4 border-indigo-500 overflow-hidden shadow-2xl">
                             @if (Auth::user()->profile_pic_path)
                                 <img src="{{ asset('storage/' . Auth::user()->profile_pic_path) }}" alt="Profile Picture" class="w-full h-full object-cover transform transition-transform group-hover:scale-110 duration-500">
                             @else
@@ -64,9 +64,9 @@
                     </div>
                 </div>
 
-                <div class="mt-8 text-center">
-                    <h2 class="text-3xl font-black text-white tracking-tighter uppercase italic">{{ Auth::user()->username }}</h2>
-                    <p class="text-indigo-300 font-bold mt-1 uppercase tracking-widest text-[10px]">{{ Auth::user()->user_email }}</p>
+                <div class="mt-8 text-center w-full">
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tighter uppercase italic break-words">{{ Auth::user()->username }}</h2>
+                    <p class="text-indigo-300 font-bold mt-1 uppercase tracking-widest text-[10px] break-all">{{ Auth::user()->user_email }}</p>
                 </div>
 
                 <!-- Garage Stats (New Feature) -->
@@ -80,15 +80,15 @@
 
         <!-- Right Side: Profile Settings -->
         <div class="w-full lg:w-2/3 flex flex-col">
-            <header class="mb-12 flex justify-between items-start">
+            <header class="mb-8 md:mb-12 flex flex-col sm:flex-row justify-between items-start gap-4">
                 <div>
-                    <h1 class="text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
+                    <h1 class="text-3xl sm:text-5xl font-black text-gray-900 leading-tight tracking-tighter uppercase italic">
                         Account <span class="text-indigo-600">Settings</span>
                     </h1>
-                    <p class="text-xl text-gray-500 mt-2 font-medium">Update your personal information and security credentials.</p>
+                    <p class="text-base sm:text-xl text-gray-500 mt-2 font-medium">Update your personal information and security credentials.</p>
                 </div>
                 <!-- Back Button -->
-                <a href="{{ route('home') }}" class="inline-flex items-center px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-200 transition-all group">
+                <a href="{{ route('home') }}" class="shrink-0 inline-flex items-center px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-gray-200 transition-all group">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
@@ -123,8 +123,9 @@
                     <div class="space-y-2">
                         <label for="password" class="block text-xs font-black uppercase tracking-widest text-gray-500">New Password</label>
                         <input type="password" id="password" name="password"
-                               class="w-full border-2 border-gray-100 rounded-xl px-4 py-3 focus:border-indigo-500 focus:ring-0 transition-all outline-none bg-gray-50" 
-                               placeholder="Leave blank to keep current">
+                               @if($user->username === 'demo') disabled @endif
+                               class="w-full border-2 border-gray-100 rounded-xl px-4 py-3 focus:border-indigo-500 focus:ring-0 transition-all outline-none {{ $user->username === 'demo' ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-gray-50' }}" 
+                               placeholder="{{ $user->username === 'demo' ? 'Restricted for Live Demo account' : 'Leave blank to keep current' }}">
                         @error('password') <p class="text-red-500 text-[10px] font-bold uppercase tracking-tight mt-1">{{ $message }}</p> @enderror
                     </div>
 
@@ -132,13 +133,23 @@
                     <div class="space-y-2">
                         <label for="password_confirmation" class="block text-xs font-black uppercase tracking-widest text-gray-500">Confirm Password</label>
                         <input type="password" id="password_confirmation" name="password_confirmation"
-                               class="w-full border-2 border-gray-100 rounded-xl px-4 py-3 focus:border-indigo-500 focus:ring-0 transition-all outline-none bg-gray-50" 
-                               placeholder="Repeat new password">
+                               @if($user->username === 'demo') disabled @endif
+                               class="w-full border-2 border-gray-100 rounded-xl px-4 py-3 focus:border-indigo-500 focus:ring-0 transition-all outline-none {{ $user->username === 'demo' ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-gray-50' }}" 
+                               placeholder="{{ $user->username === 'demo' ? 'Restricted for Live Demo account' : 'Repeat new password' }}">
                     </div>
                 </div>
 
+                @if($user->username === 'demo')
+                    <div class="flex items-center space-x-3 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <p class="text-xs font-bold uppercase tracking-wider">Password changes are restricted on the public Live Demo account.</p>
+                    </div>
+                @endif
+
                 <!-- Account Status Info (Read-only section) -->
-                <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-gray-100 mt-8">
+                <div class="bg-slate-50 p-6 md:p-8 rounded-3xl md:rounded-[2.5rem] border border-gray-100 mt-8">
                     <h3 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-4 italic">Security Information</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                          <div class="flex justify-between items-center p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
@@ -155,7 +166,7 @@
                 <!-- Save Button -->
                 <div class="pt-6 flex justify-end">
                     <button type="submit"
-                            class="px-12 py-4 bg-indigo-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/30 active:scale-95">
+                            class="w-full sm:w-auto px-12 py-4 bg-indigo-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/30 active:scale-95">
                         Save Profile Changes
                     </button>
                 </div>

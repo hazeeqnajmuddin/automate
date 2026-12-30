@@ -20,7 +20,7 @@ class AdminUserSeeder extends Seeder
                 'full_name' => 'Administrator',
                 'username' => 'admin',
                 'user_email' => 'admin@automate.com',
-                'password' => Hash::make('admin'), // Hashes the password securely
+                'password' => Hash::make(env('ADMIN_INITIAL_PASSWORD', 'admin')),
                 'user_role' => 'admin',
             ]);
         }

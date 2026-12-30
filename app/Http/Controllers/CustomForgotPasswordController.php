@@ -24,6 +24,11 @@ class CustomForgotPasswordController extends Controller
         // 1. Validate the email address
         $request->validate(['email' => 'required|email']);
 
+        if (strtolower($request->input('email')) === 'demo@automate.com') {
+            return back()->withInput($request->only('email'))
+                         ->withErrors(['email' => 'Password reset is restricted for the public Live Demo account.']);
+        }
+
         // 2. Use the Password facade to send the reset link
         // We need to use 'users' as the password broker guard
         $status = Password::broker()->sendResetLink([
