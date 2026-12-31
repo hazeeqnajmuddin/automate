@@ -1,9 +1,8 @@
 name: Keep AutoMate Warm
 
 on:
-  schedule:
-    # Ping every 10 minutes to stay safely inside Render Free Tier's 15-minute idle timeout
-    - cron: '*/10 * * * *'
+  # Exact 10-minute keep-warm schedule runs on Cloudflare Workers (cloudflare-keep-warm/).
+  # Manual dispatch remains available here for on-demand health verification.
   workflow_dispatch:
 
 concurrency:

@@ -12,3 +12,4 @@ storage/framework/sessions/*
 storage/framework/views/*.php
 .env
 ai_service/__pycache__
+cloudflare-keep-warm

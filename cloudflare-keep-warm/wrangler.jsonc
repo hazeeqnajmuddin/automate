@@ -1,0 +1,20 @@
+{
+  "name": "automate-keep-warm",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "TARGET_HEALTH_URL": "https://automate.hazeeq.my/up"
+  },
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  }
+}
